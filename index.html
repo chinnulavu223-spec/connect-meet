@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fb4f78">
+  <title>Connectly — Meet. Match. Talk.</title>
+  <style>
+    :root{--pink:#fb4f78;--deep:#e93668;--ink:#252438;--muted:#858497;--bg:#fff8fa;--line:#f0e7eb;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+    button,input{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+    aside{background:#fff;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;gap:30px}
+    .brand{font-size:25px;font-weight:850;letter-spacing:-1.2px;color:var(--pink);padding:0 12px}.brand span{color:var(--ink)}
+    .nav{display:grid;gap:8px}.nav button{display:flex;align-items:center;gap:13px;text-align:left;padding:13px 14px;border-radius:13px;color:#777487;background:transparent;font-weight:650}
+    .nav button.active,.nav button:hover{background:#fff0f4;color:var(--deep)}.nav b{font-size:19px;width:22px;text-align:center}
+    .side-note{margin-top:auto;background:#fff3f6;border-radius:17px;padding:16px;color:#776b75;font-size:12px;line-height:1.6}
+    main{min-width:0;padding:26px clamp(18px,4vw,54px) 50px;max-width:1300px;width:100%;margin:auto}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}
+    .greeting h1{font-size:clamp(24px,3vw,32px);margin:0 0 5px;letter-spacing:-1px}.greeting p{margin:0;color:var(--muted);font-size:14px}
+    .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ffd4df,#f9a6ba);display:grid;place-items:center;font-weight:800;color:#9e3150}
+    .view{display:none}.view.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;margin:25px 0 16px;gap:12px}
+    h2{font-size:21px;margin:0;letter-spacing:-.5px}.sub{color:var(--muted);font-size:13px;margin:5px 0 0}
+    .pill{border-radius:30px;background:#fff0f4;color:var(--deep);padding:8px 12px;font-size:12px;font-weight:750}
+    .profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .profile{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 25px #39203308;transition:.2s}
+    .profile:hover{transform:translateY(-3px);box-shadow:0 12px 30px #39203312}
+    .photo{height:220px;position:relative;background:#f5dce4;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .online{position:absolute;left:12px;top:12px;background:#fff;border-radius:20px;padding:6px 9px;font-size:11px;font-weight:700}
+    .profile-info{padding:15px}.profile-info h3{margin:0 0 5px;font-size:18px}.profile-info p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+    .tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tag{font-size:11px;color:#806b76;background:#fff4f6;padding:5px 8px;border-radius:20px}
+    .actions{display:flex;gap:9px}.actions button{flex:1;padding:10px;border-radius:11px;font-weight:750}.skip{background:#f5f3f5;color:#777}.like{background:var(--pink);color:#fff}
+    .hero{background:linear-gradient(120deg,#ffedf2,#fff 65%);border:1px solid #f9dce5;border-radius:22px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+    .hero h2{font-size:23px}.hero p{color:#827580;margin:7px 0 0;font-size:13px}.hero-mark{font-size:44px}
+    .chat-layout{display:grid;grid-template-columns:300px 1fr;min-height:520px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+    .chat-list{border-right:1px solid var(--line);padding:18px}.chat-list h3{margin:0 0 14px}.chat-person{display:flex;align-items:center;gap:11px;padding:11px;border-radius:13px;cursor:pointer}.chat-person.selected,.chat-person:hover{background:#fff1f5}
+    .mini{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#f5dce4}.chat-person strong{display:block;font-size:13px}.chat-person small{color:var(--muted)}
+    .chat-panel{display:flex;flex-direction:column;min-width:0}.chat-top{padding:16px 20px;border-bottom:1px solid var(--line);font-weight:750}
+    .messages{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:300px;max-height:390px;overflow:auto;background:linear-gradient(#fff,#fffafd)}
+    .bubble{max-width:75%;padding:11px 14px;border-radius:16px;background:#f4f1f4;font-size:13px;line-height:1.45;align-self:flex-start}.bubble.mine{align-self:flex-end;background:var(--pink);color:#fff;border-bottom-right-radius:5px}
+    .composer{display:flex;gap:9px;padding:15px;border-top:1px solid var(--line)}.composer input,.search{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}.composer input:focus,.search:focus{border-color:#f59bb2}.send{background:var(--pink);color:#fff;border-radius:12px;padding:0 18px;font-weight:750}
+    .empty{padding:25px;text-align:center;color:var(--muted);font-size:14px}.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+    .settings{max-width:600px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.settings label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}.settings input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px}.primary{margin-top:18px;background:var(--pink);color:white;padding:12px 17px;border-radius:11px;font-weight:750}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#282436;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .mobile-nav{display:none}
+    @media(max-width:900px){.profiles{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:190px}}
+    @media(max-width:650px){.app{display:block}aside{display:none}main{padding:20px 15px 88px}.profiles{grid-template-columns:1fr 1fr;gap:11px}.photo{height:155px}.profile-info{padding:11px}.profile-info h3{font-size:15px}.profile-info p{font-size:11px}.tags{margin:8px 0}.tag{font-size:10px}.actions button{padding:9px 5px;font-size:12px}.hero{padding:17px}.hero-mark{font-size:32px}.chat-layout{grid-template-columns:1fr;min-height:600px}.chat-list{border-right:0;border-bottom:1px solid var(--line);padding:12px}.chat-list h3{font-size:15px}.chat-person{display:inline-flex;padding:8px}.chat-person small{display:none}.chat-panel{min-height:400px}.messages{min-height:260px}.mobile-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.mobile-nav button{background:transparent;color:#858497;font-size:11px;display:grid;gap:3px;justify-items:center}.mobile-nav button b{font-size:19px}.mobile-nav button.active{color:var(--pink)}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">connect<span>ly.</span></div>
+    <nav class="nav">
+      <button class="active" data-view="discover"><b>⌕</b> Discover</button>
+      <button data-view="matches"><b>♡</b> Likes & Matches</button>
+      <button data-view="chats"><b>☏</b> Messages</button>
+      <button data-view="profile"><b>☺</b> My Profile</button>
+    </nav>
+    <div class="side-note"><strong>Good connections start with kindness.</strong><br>Be respectful, take your time, and never share private information with strangers.</div>
+  </aside>
+  <main>
+    <header><div class="greeting"><h1 id="heading">Discover people</h1><p id="subheading">Find someone you'd love to talk to.</p></div><div class="avatar" id="headerAvatar">L</div></header>
+
+    <section class="view active" id="discover">
+      <div class="hero"><div><h2>A hello can start anything. 💗</h2><p>Explore profiles, send a like, and start a conversation.</p></div><div class="hero-mark">💌</div></div>
+      <div class="section-head"><div><h2>People to meet</h2><p class="sub">A few friendly faces picked for you</p></div><span class="pill">Demo profiles</span></div>
+      <div class="profiles" id="profileGrid"></div>
+    </section>
+
+    <section class="view" id="matches">
+      <div class="section-head"><div><h2>Your likes & matches</h2><p class="sub">People you've liked appear here.</p></div></div>
+      <div class="profiles" id="matchGrid"></div>
+    </section>
+
+    <section class="view" id="chats">
+      <div class="section-head"><div><h2>Your conversations</h2><p class="sub">Say something kind and get to know each other.</p></div></div>
+      <div class="chat-layout">
+        <div class="chat-list"><h3>Messages</h3><div id="chatPeople"></div></div>
+        <div class="chat-panel"><div class="chat-top" id="chatTitle">Choose a conversation</div><div class="messages" id="messages"><div class="empty"><strong>Your next conversation starts here.</strong>Select a demo profile to open a chat.</div></div><form class="composer" id="chatForm"><input id="messageInput" placeholder="Write a message..." autocomplete="off" aria-label="Message"><button class="send">Send</button></form></div>
+      </div>
+    </section>
+
+    <section class="view" id="profile">
+      <div class="section-head"><div><h2>Your profile</h2><p class="sub">Let people know a little about you.</p></div></div>
+      <div class="settings">
+        <label for="myName">Your name</label><input id="myName" value="Lavanya">
+        <label for="myBio">A little about you</label><input id="myBio" value="Coffee, music and meaningful conversations ✨">
+        <label for="myCity">City</label><input id="myCity" value="Shirdi">
+        <button class="primary" id="saveProfile">Save profile</button>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="mobile-nav">
+  <button class="active" data-view="discover"><b>⌕</b>Discover</button>
+  <button data-view="matches"><b>♡</b>Likes</button>
+  <button data-view="chats"><b>☏</b>Chats</button>
+  <button data-view="profile"><b>☺</b>Profile</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const people = [
+ {id:1,name:"Aarav",age:22,city:"Pune",bio:"Into photography, road trips and good conversations.",tags:["Photography","Travel"],img:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700"},
+ {id:2,name:"Mira",age:21,city:"Mumbai",bio:"Book lover, music addict and sunset chaser.",tags:["Books","Music"],img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700"},
+ {id:3,name:"Rohan",age:23,city:"Nashik",bio:"Tech enthusiast who loves chai and exploring new places.",tags:["Technology","Food"],img:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=700"},
+ {id:4,name:"Ananya",age:22,city:"Hyderabad",bio:"Dancer, foodie and always up for a new adventure.",tags:["Dance","Foodie"],img:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700"},
+ {id:5,name:"Kabir",age:24,city:"Bengaluru",bio:"Startup dreams, indie playlists and weekend hikes.",tags:["Startups","Music"],img:"https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=700"},
+ {id:6,name:"Isha",age:20,city:"Aurangabad",bio:"Creative soul who enjoys art, movies and late-night talks.",tags:["Art","Movies"],img:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700"}
+];
+let liked = JSON.parse(localStorage.getItem("connectly-liked") || "[]");
+let chats = JSON.parse(localStorage.getItem("connectly-chats") || "{}");
+let activeChat = null;
+let profile = JSON.parse(localStorage.getItem("connectly-profile") || '{"name":"Lavanya","bio":"Coffee, music and meaningful conversations ✨","city":"Shirdi"}');
+const $ = id => document.getElementById(id);
+function save(){localStorage.setItem("connectly-liked",JSON.stringify(liked));localStorage.setItem("connectly-chats",JSON.stringify(chats));}
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2100)}
+function card(p){return `<article class="profile"><div class="photo"><img src="${p.img}" alt="Profile photo of ${p.name}" loading="lazy"><span class="online">● Active recently</span></div><div class="profile-info"><h3>${p.name}, ${p.age}</h3><p>📍 ${p.city}<br>${p.bio}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><div class="actions"><button class="skip" onclick="skip(${p.id})">Pass</button><button class="like" onclick="like(${p.id})">${liked.includes(p.id)?"♥ Liked":"♡ Like"}</button></div></div></article>`}
+function render(){ $("profileGrid").innerHTML=people.map(card).join(""); const selected=people.filter(p=>liked.includes(p.id));$("matchGrid").innerHTML=selected.length?selected.map(card).join(""):'<div class="empty"><strong>No likes yet</strong>When you like someone, their profile will show up here.</div>';renderChats();}
+function like(id){if(!liked.includes(id)){liked.push(id);save();render();toast("Like sent! 💗");}else toast("You already liked this profile.");}
+function skip(id){const p=people.find(x=>x.id===id);toast(`You passed on ${p.name}.`);}
+function renderChats(){const ids=Object.keys(chats).map(Number);$("chatPeople").innerHTML=ids.length?ids.map(id=>{let p=people.find(x=>x.id===id);return `<div class="chat-person ${activeChat===id?"selected":""}" onclick="openChat(${id})"><img class="mini" src="${p.img}" alt=""><div><strong>${p.name}</strong><small>Open conversation</small></div></div>`}).join(""):'<div class="empty">No conversations yet. Like a profile and tap Message to start a demo chat.</div>';}
+function openChat(id){activeChat=id;if(!chats[id])chats[id]=[];renderChats();let p=people.find(x=>x.id===id);$("chatTitle")=`Chat with ${p.name}`;$("messages").innerHTML=chats[id].length?chats[id].map(m=>`<div class="bubble ${m.mine?"mine":""}">${escapeHtml(m.text)}</div>`).join(""):'<div class="empty"><strong>Say hello to '+p.name+' 👋</strong>Start with a friendly message.</div>';$("messages").scrollTop=$("messages").scrollHeight;}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("chatForm").addEventListener("submit",e=>{e.preventDefault();let input=$("messageInput"),v=input.value.trim();if(!v)return;if(!activeChat){toast("Choose a conversation first.");return;}chats[activeChat].push({text:v,mine:true});save();openChat(activeChat);input.value="";});
+function show(view){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===view));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));const labels={discover:["Discover people","Find someone you'd love to talk to."],matches:["Likes & matches","Your liked profiles in one place."],chats:["Messages","Your conversations."],profile:["My profile","Make your profile feel like you."]};$("heading").textContent=labels[view][0];$("subheading").textContent=labels[view][1];if(view==="chats")renderChats();}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+$("saveProfile").addEventListener("click",()=>{profile={name:$("myName").value.trim()||"You",bio:$("myBio").value.trim(),city:$("myCity").value.trim()};localStorage.setItem("connectly-profile",JSON.stringify(profile));$("headerAvatar").textContent=profile.name.charAt(0).toUpperCase();toast("Profile saved on this device.");});
+$("myName").value=profile.name;$("myBio").value=profile.bio;$("myCity").value=profile.city;$("headerAvatar").textContent=profile.name.charAt(0).toUpperCase();render();
+</script>
+</body>
+</html>
